@@ -1,4 +1,4 @@
-This is a list of the rendered maps I have made throughout this process. They all link to their location in the repository, and the story behind their generation can be found in the corresponding blog entry in the wiki.
+This is a list of the rendered maps I have made throughout this process. They all link to their location in the repository, and the story behind their generation can be found in the corresponding blog entry in the wiki which is linked as the module title.
 
 # [1.2](https://github.com/alec-m13/GIS/wiki/Project-1:-Intro-to-QGIS#module-12)
 
