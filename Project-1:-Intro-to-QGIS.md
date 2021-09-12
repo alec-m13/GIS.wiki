@@ -53,3 +53,7 @@ This may not be the best place organizationally to mention it but the legend is 
 ## Conclusion
 
 Module 1.2 was great! I was able to open some data and display it as some maps. I was even able to get two maps and some other items (scale, north arrow) on one page. There's still a lot to do but it already is starting to feel like I'm understanding enough that the QGIS/ArcGIS split is not as important as it was in the previous module. The only hangups for 1.2 were easy enough to figure out using the QGIS manual and that is a good feeling, as opposed to the hangups from 1.1 (file format issues) which may or may not ever get resolved.
+
+# Module 1.3
+
+Module 1.3 is about coordinate systems. I know the mathematician's version of [coordinate systems](https://en.wikipedia.org/wiki/Atlas_(topology)) which is basically a direct generalization of this, so I feel pretty confident in my understanding of the theory relevant for today. I have yet to see how much that actually helps in practice, though.
