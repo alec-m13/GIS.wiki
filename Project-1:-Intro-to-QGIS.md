@@ -26,7 +26,7 @@ The last part of this tutorial is to open `cb2013_us_county_5m.kmz` in the nativ
 
 ## Conclusion
 
-CDC 1.1 was supposed to take 15 minutes just opening some files. I was able to easily open most of the files, but the one `.gdb` file I was unable to open. Over the course of an entire afternoon I was also unable to convert it to any other format, so I'm not sure what's going on there. If this problem persists with other files then it will be a major issue worth figuring out, and it may end up that ultimately the file format just won't open without Esri branded software, but that seems unlikely since Esri makes (and I have installed) free read-only tools for these files so I'm not sure what's going on here. Hopefully the rest of the tutorial will still work out.
+CDC 1.1 was supposed to take 15 minutes just opening some files. I was able to easily open most of the files, but the one `.gdb` file I was unable to open. Over the course of an entire afternoon I remained unable to open it. I was also unable to convert it to any other format, so I'm not sure what's going on there. If this problem persists with other files then it will be a major issue worth figuring out, and it may end up that ultimately the file format just won't open without Esri-branded software, but that seems unlikely since Esri makes (and I have installed) free read-only tools for these files so I'm not sure what's going on here. Hopefully the rest of the tutorial will still work out.
 
 # Module 1.2
 
