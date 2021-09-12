@@ -57,3 +57,23 @@ Module 1.2 was great! I was able to open some data and display it as some maps. 
 # Module 1.3
 
 Module 1.3 is about coordinate systems. I know the mathematician's version of [coordinate systems](https://en.wikipedia.org/wiki/Atlas_(topology)) which is basically a direct generalization of this, so I feel pretty confident in my understanding of the theory relevant for today. I have yet to see how much that actually helps in practice, though.
+
+After a little global cleanup (file_name_consistency and some readme cleanup) I'm ready to start the module. This one is called `learning_coordinates.qgz`, I sure hope that name turns out to be accurate. Here we go.
+
+## CDC 1.3
+
+Start with a new map and add the data from `MD_FQHCs.dbf`. I believe I have done the equivalent of this with the new project `learning_coordinates.qgz`. Already I have an unforseen issue: the project is saved too locally to find the data for the module. But I fixed that by setting the home folder to module 1.3 instead of Layer_Defs so it's all good. `MD_FQHCs.dbf` added.
+
+This file has health care facilities and their geographic locations. The file itself does not say what coordinate system is being used, but the module claims that the source states it is WGS 1984. I'm using the module as the source (still have to figure out how to properly cite these GIS sources) so that is correct. Getting the xy data wasn't super obvious but [stack exchange](https://gis.stackexchange.com/a/280227) to the rescue! Now it's easy. There's something about setting the coordinate system to WGS 1984 but it looks like the project's coordinate system is already WGS 84 so that looks correct. That created a temporary layer so I saved it. Since this is a layer I saved it in `Layer_Defs` as `MD_FQHCs_xy`.
+
+Now to add the counties from `MD_Counties`. The tutorial says to expect unknown spatial reference so that should be fun to figure out. According to the CDC module, according to the data provider the coordinates are (NAD) 1983 (2011) (Meters). I'll refrain from wondering about the two different years in this format (there's probably a good explanation already on stack exchange) and try to set the layer to use those coordinates. I successfully set the CRS to `NAD_1983_2011_StatePlane_Maryland_FIPS_1900` and even changed it to the same but in feet to watch it fail, because you have to see something fail to learn it better. Then back to meters to unfail.
+
+There was a detailed process to change the project's coordinates to Maryland 1983/2011, but I was able to do it with one click by right clicking the county layer and there's an option for "Set Project CRS from Layer." I believe that did what the tutorial requested, and it did warp the map presumably because now we are using different coordinates.
+
+Ah I see. I did the next step instead of the one I should have. The tutorial wants the facilities layer to transform to Maryland's coordinates. Ok I'll try to do that.
+
+I messed up some stuff so I'm starting over. Add the facilities and reset all coordinates to `WGS 84`. Add the counties and set their coordinates to Maryland special. Now it looks right but we're still in non-Maryland coordinates since it's all warped. Trying to project the facilities to Maryland coordinates... It turns out the problem was I was using *Assign projection* instead of *Reproject layer*. Whatever, it works now. Also I changed the project's coordinates to Maryland and it all looks good. Also I changed the project coordinates back to MD, easy peasy.
+
+## Conclusion
+
+Module 1.3 was a simple exercise in assigning coordinates. It took longer than the module claimed it would (as expected) because QGIS has a different way of doing things, but it ended up being totally equivalent and nothing was unacceptable difficult to adapt. I was able to use XY data from a table (that took the longest to figure out) and do some coordinate assignments so that it all looks correct. The Maryland coordinates at first looked off but very quickly began to look like a better choice than global coordinates, which makes sense. I exported a before and after of the final transformation to see the difference.
