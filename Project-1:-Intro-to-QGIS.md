@@ -49,3 +49,7 @@ The next step is to add a new data frame. I don't see a direct equivalent of thi
 We are going to show something called `HrtMrt_65p` which is heart rate mortality in those over 65, though I don't know the units. The tutorial claims it is percent but the values are 600-1100, maybe it's per hundred thousand? I am supposed to set a quantile scale for this, so I do that ranging from light to dark yellow.
 
 This may not be the best place organizationally to mention it but the legend is added in print layout. It looks like print layout is where maps are constructed for final display. I feel like I am getting the hang of this module, I'm going to mess around with layers, map themes, and print view and see if I can replicate the desired final product. The user manual is very well written for these things.
+
+## Conclusion
+
+Module 1.2 was great! I was able to open some data and display it as some maps. I was even able to get two maps and some other items (scale, north arrow) on one page. There's still a lot to do but it already is starting to feel like I'm understanding enough that the QGIS/ArcGIS split is not as important as it was in the previous module. The only hangups for 1.2 were easy enough to figure out using the QGIS manual and that is a good feeling, as opposed to the hangups from 1.1 (file format issues) which may or may not ever get resolved.
