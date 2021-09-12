@@ -9,3 +9,13 @@ _______________________
 Figured out how to properly display a map complete with scale and north pointer.
 
 <figure><a href="https://github.com/alec-m13/GIS/blob/main/Module_1/Module_1_2/rendered/MN_Heart_Disease_Mortality_and_Facilities_Locations.pdf"><img src="https://github.com/alec-m13/GIS/blob/2539a31bb39ca131ccb149fc8ceb19fadbf9ffd6/Module_1/Module_1_2/rendered/MN_Heart_Disease_Mortality_and_Facilities_Locations.svg" height="350"></a><caption>Minnesota Heart Disease Mortality and Facilities Locations</caption></figure>
+
+# [1.3](https://github.com/alec-m13/GIS/wiki/Project-1:-Intro-to-QGIS#module-13)
+
+Some health care facilities in Maryland. Here is the map in global `(WGS_84)` coordinates:
+<figure><a href="https://github.com/alec-m13/GIS/blob/main/Module_1/Module_1_3/rendered/MD_Global.pdf"><img src="https://github.com/alec-m13/GIS/blob/a406bd94f50578af6c273c6d054952d59c50f461/Module_1/Module_1_3/rendered/MD_Global.svg" height="350"></a></figure>
+
+And here is the same map in local Maryland `(NAD_1983_2011_StatePlane_Maryland_FIPS_1900)` coordinates:
+<figure><a href="https://github.com/alec-m13/GIS/blob/main/Module_1/Module_1_3/rendered/MD_MD.pdf"><img src="https://github.com/alec-m13/GIS/blob/a406bd94f50578af6c273c6d054952d59c50f461/Module_1/Module_1_3/rendered/MD_MD.svg" height="350"></a></figure>
+
+They are zoomed the same. The comparison shows clear stretching of the state in global coordinates compared to the more appropriate local ones.
