@@ -1,16 +1,18 @@
+# Module 1.1
+
 The CDC tutorial is written very specifically for ArcGIS Desktop, but I want to use open source software so I am using QGIS. This means I have to first learn how QGIS works so I can adapt the CDC tutorial. Luckily QGIS has its own tutorials to follow, so I will start with the [user manual](https://docs.qgis.org/3.10/en/docs/user_manual/index.html) and more specifically the [getting started](https://docs.qgis.org/3.10/en/docs/user_manual/introduction/getting_started.html) section.
 
-# First Steps
+## First Steps
 
 The first step is to install and organize. I installed QGIS and see that there is a `project` feature. This may come in handy later so I'm creating a new project called `project_headquarters` and saving it in the repository.
 
 The tutorial starts with sample data from a folder called [QGIS-Sample-Data-master](https://github.com/qgis/QGIS-Sample-Data/archive/master.zip), so I'm saving that to the repository. But I don't want to include the actual GIS data in my repository, so I set up a .gitignore to ignore the GIS data itself. I added a link to the source in the folder which will remain unignored. It may be overkill to describe this step in such detail but this is my first `.gitignore` so I thought it was worth mentioning.
 
-# Sample Session: Loading raster and vector layers
+## Sample Session: Loading raster and vector layers
 
 This tutorial module is to open and visualize vector and raster layers from a sample data file. It involves a raster image of Alaska and vector data of some lakes. The tutorial then has us add name labels to the lakes and make them easier to read, then export the map. I stopped before the export because I've probably seen enough for the first CDC module, which was just to open some data.
 
-# CDC 1
+## CDC 1.1
 
 This tutorial is on a different data set, so I start by removing the Alaska layers. The tutorial starts by opening ArcCatalog and looking at the files. It looks like the Browser panel is the equivalent here to ArcCatalog. The information does not show up as fewer files like the CDC tutorial says it would, but there is a way to filter what is shown so there is probably a way to get it to show the fewer files like in the tutorial. Entering specific file extensions seems to work, and that's probably what the CDC tutorial is talking about. Just playing around for a minute I can get it to look mostly the same by filtering with `.gdb|.shp|.dbf|.xls`. One step is to add `.zip` filetype, I can add that to the filter and it seems to do the same thing.
 
@@ -22,6 +24,22 @@ Now I'm stuck since I can't open a `.gdb` file. The tutorial goes into looking a
 
 The last part of this tutorial is to open `cb2013_us_county_5m.kmz` in the native file explorer. On Linux this extracts the contents, which did not seem to be the right thing to do. Instead I opened it in QGIS and saw the data, the counties of the USA.
 
-### Conclusion
+## Conclusion
 
-CDC 1 was supposed to take 15 minutes just opening some files. I was able to easily open most of the files, but the one `.gdb` file I was unable to open. I was also unable to convert it to any other format, so I'm not sure what's going on there. If this problem persists with other files then it will be a major issue worth figuring out, and it may end up that ultimately the file format just won't open without Esri branded software, but that seems unlikely since Esri makes (and I have installed) free read-only tools for these files so I'm not sure what's going on here. Hopefully the rest of the tutorial will still work out.
+CDC 1.1 was supposed to take 15 minutes just opening some files. I was able to easily open most of the files, but the one `.gdb` file I was unable to open. Over the course of an entire afternoon I was also unable to convert it to any other format, so I'm not sure what's going on there. If this problem persists with other files then it will be a major issue worth figuring out, and it may end up that ultimately the file format just won't open without Esri branded software, but that seems unlikely since Esri makes (and I have installed) free read-only tools for these files so I'm not sure what's going on here. Hopefully the rest of the tutorial will still work out.
+
+# Module 1.2
+
+CDC 1.2 looks to be about layers. What layers are, how they work, how to use them, etc. The files involved are `.shp` files so they should open just fine.
+
+## CDC 1.2
+
+The tutorial starts off with creating a new map. There is a map view tool in QGIS which may or may not be an equivalent, so I'll open it and see where it comes in later. I am supposed to save the map as a `.gdb` but that format was causing issues before, so I'll try a different format if I find myself in that stage. There's also a step about linking a folder, but I believe that is already done with the browser panel.
+
+Ok time for data import. I import the `MN_Counties_HeartMrt_over65_1214.shp` file. I had to change coordinate system but was able to find the right one from the metadata. This file shows the counties of Minnesota, as suggested by the name, so that's good. Now to import the other file, `MN_CMSApprovedFacilities_2015.shp`. It has a different coordinate system but they seem to be playing together nicely.
+
+We are diving into the data contained in the facilities map. There's name, phone number, address, city, and counts of staff and beds and such. Also there's facility type. I am supposed to recognize that facility type is qualitative. Done. I believe up next is to add a layer to display the facility type on the map, since it's qualitative.
+
+The technical process for adding symbolization is different since it's a different program but the QGIS tutorial I did earlier showed how to add labels and that looks like what we are doing now, so I'll go to that menu. There's a symbology tab so that has to be the right one. We are only supposed to show nursing facilities and hospitals, so I can see where that choice is made and I can make that choice. I can even group up the various types of nursing facilities like it asks.
+
+I changed the color so now hospitals and nursing facilities appear distinct. I could change the shape of the markers but the circle is sufficient. I'll try to export this map now since the next stage involves more data. It's saved as `MN_hospitals_and_nursing_homes.pdf` in the `rendered` folder of module 1.2. There is no legend, but that will probably be covered later so I'll leave it for now.
