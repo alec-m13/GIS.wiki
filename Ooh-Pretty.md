@@ -8,4 +8,4 @@ My very first map. Actually in color.
 _______________________
 Figured out how to properly display a map complete with scale and north pointer.
 
-<figure><a href="https://github.com/alec-m13/GIS/blob/main/Module_1/Module_1_2/rendered/MN_Heart_Disease_Mortality_an_Facilities_Locations.pdf"><img src="https://github.com/alec-m13/GIS/blob/a7b1fdeee82096fb8e9ffdb453e4fba9292c0626/Module_1/Module_1_2/rendered/MN_Heart_Disease_Mortality_and_Facilities_Locations.svg" height="350"></a><caption>Minnesota Heart Disease Mortality and Facilities Locations</caption></figure>
+<figure><a href="https://github.com/alec-m13/GIS/blob/main/Module_1/Module_1_2/rendered/MN_Heart_Disease_Mortality_and_Facilities_Locations.pdf"><img src="https://github.com/alec-m13/GIS/blob/2539a31bb39ca131ccb149fc8ceb19fadbf9ffd6/Module_1/Module_1_2/rendered/MN_Heart_Disease_Mortality_and_Facilities_Locations.svg" height="350"></a><caption>Minnesota Heart Disease Mortality and Facilities Locations</caption></figure>
