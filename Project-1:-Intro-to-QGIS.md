@@ -77,3 +77,25 @@ I messed up some stuff so I'm starting over. Add the facilities and reset all co
 ## Conclusion
 
 Module 1.3 was a simple exercise in assigning coordinates. It took longer than the module claimed it would (as expected) because QGIS has a different way of doing things, but it ended up being totally equivalent and nothing was unnecessarily difficult to adapt. I was able to use XY data from a table (that took the longest to figure out) and do some coordinate assignments so that the layers are consistently coordinated and everything looks correct. The Maryland coordinates at first looked off but very quickly began to look like a better choice than global coordinates, which makes sense. I exported before and after the final transformation to show the difference.
+
+# Module 1.4
+
+Module 1.4 looks like we will be going into data files and looking at/manipulating the data directly using the GIS program. It's always good to know what the data actually looks like so this module seems like a good step for that reason. For some reason (probably some kind of backwards compatibility) the `.dbf` file cannot exceed 2 GB, so that's good to know. There's some restriction on column names too, like they can't be longer than 10 characters.
+
+In terms of table data formats it says `.csv` is the best of the Excel formats, which makes sense since `.csv` isn't excel at all but pure text. And it says to convert to `.dbf` whenever possible. I can probably find a table converter for free online so that's good, and my office software (LibreOffice) can read/write `.dbf`, so all good there. There's some talk about selections, choosing particular subsets of the data by querying and working on it. This will no doubt be different in QGIS than ArcGIS but this type of stuff will be well-documented and shouldn't be too hard to adapt. It's hard to say for sure but this looks like it should be a fairly smooth module, maybe a little challenge adapting to QGIS but it shouldn't be too bad.
+
+## CDC 1.4
+
+Module 1.4 is to add some NY census data to data from 2012 American Community Survey (ACS) and display the result. Sounds good. There's a lot that this module will teach so that's exciting.
+
+I start by setting up the project. This is different in QGIS but I'm getting a new project structure format down so I do that. It's saved as a QGIS project in the Layer_Defs folder. Maybe in the future it should be saved somewhere else but this still seems good enough for now. Import the `NY_Tract_2012_prj.shp` and `NY_Trt_ACS2012.dbf` files, done.
+
+We will be adding data to the `NY_Tract_2012_prj.shp` attribute table, so we start by checking out that table. We will be performing the join based on the GEOID value, which appears to be a valid ID system with unique identification for each row so that's good. If I needed to test uniqueness I could figure out a way to do that with the computer's help, but for now I just sorted by it and scrolled around a bit and saw no repeats. I can even find the data type in the properties dialog the same way as it says. GEOID is a string.
+
+Now to find and execute the join algorithm. It is not in the same place as the tutorial said (QGIS vd ArcGIS), it is in the processing toolbox under vector general processes. But I found it so let's try executing it. The dialog was clear, I chose the two layers and the corresponding attributes `(GEOID)`. Now I have a layer which is the result of the join. It has more data now, the combined data of both files.
+
+We are going to clean up the joined layer by removing most of the data and then save it as a `.shp` with only 5 fields, presumably these fields pull from both sources for the join (otherwise the join would not have been necessary). Showing/hiding the fields is done differently in QGIS, it's possible directly from the attribute table now. I just right-clicked and selected "organize columns" which had a good dialog for this. Now to export as a shapefile.
+
+Exporting as an Esri shapefile is easy to find how to do. I set its name to the requested name `NY_Tract_2012_ACS_prj.shp` and export. I couldn't find the equivalent of "All features" which would recognize the attribute column selection from before, so I reselected the relevant attributes here. There should be a way to do this the intended way but if it comes up later I'll look more into it, otherwise for now I'm happy moving on.
+
+Up next is the selection portion of the tutorial. I'll come back to this soon.
