@@ -1,4 +1,4 @@
-This is a list of the rendered maps I have made throughout this process. They all link to their location in the repository, and the story behind their generation can be found in the corresponding blog entry in the wiki which is linked as the module title.
+This is a list of the rendered maps I have made throughout this process. They all link to their location in the repository (which is a pdf with more detail than the svg image below), and the story behind their generation can be found in the corresponding blog entry in the wiki which is linked as the module title.
 
 # [1.2](https://github.com/alec-m13/GIS/wiki/Project-1:-Intro-to-QGIS#module-12)
 
@@ -19,3 +19,10 @@ And here is the same map in local Maryland `(NAD_1983_2011_StatePlane_Maryland_F
 <figure><a href="https://github.com/alec-m13/GIS/blob/main/Module_1/Module_1_3/rendered/MD_MD.pdf"><img src="https://github.com/alec-m13/GIS/blob/a406bd94f50578af6c273c6d054952d59c50f461/Module_1/Module_1_3/rendered/MD_MD.svg" height="350"></a></figure>
 
 They are zoomed the same. The comparison shows clear stretching of the state in global coordinates compared to the more appropriate local ones.
+
+# [1.4](https://github.com/alec-m13/GIS/wiki/Project-1:-Intro-to-QGIS#module-14)
+
+Learned how to join data tables and select vector layers from attribute value.
+<figure><a href="https://github.com/alec-m13/GIS/blob/737c9a3eccda1c363c5c68a737c5945e30d86d8d/Module_1/Module_1_4/rendered/unemp_gt50.pdf"><img src="https://github.com/alec-m13/GIS/blob/737c9a3eccda1c363c5c68a737c5945e30d86d8d/Module_1/Module_1_4/rendered/unemp_gt50.svg" height="350"></a><caption>NY State Census Tracts with Unemployment At Least 50%</caption></figure>
+
+It's hard to see because the tracts are so small and there are so few with such high unemployment, but there are a few in NYC and a few on the Western edge of the state.
