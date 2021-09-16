@@ -32,4 +32,4 @@ It's hard to see because the tracts are so small and there are so few with such 
 Learned how to utilize the spacial aspect of data. Appended the count of McDonald's restaurants to Minnesota census tracts and made a map to show it.
 <figure><a href="https://github.com/alec-m13/GIS/blob/78dcfbef9fd0b74e8ebecd2dc80ea6f9d37e848d/Module_2/Module_2_1/rendered/MN_cns_trct_MD_ct.pdf"><img src="https://github.com/alec-m13/GIS/blob/78dcfbef9fd0b74e8ebecd2dc80ea6f9d37e848d/Module_2/Module_2_1/rendered/MN_cns_trct_MD_ct.svg" height="350"></a><caption>McDonald's restaurant locations per Minnesota census tract</caption></figure>
 
-I could have chosen different colors to make the locations stand out more, but I couldn't resist the temptation to use McDonald's colors and those are yellow and red. Also this is my first overlay.
+I could have chosen different colors to make the locations stand out more, but I couldn't resist the temptation to use the classic yellow and red. Also this is my first overlay.
