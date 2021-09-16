@@ -151,3 +151,15 @@ The field calculator runs Python. I still haven't bothered learning Python but I
 ## Conclusion
 
 I got some practice with the field calculator. I made a map showing tract area in NY and then showing tracts by population percent over 65 years old. The field calculator is definitely powerful and I'm sure I will be able to use it for lots of stuff. I've known how to do fancy calculations in excel for as long as I can remember and this feels a lot like that so I know how powerful the field calculator can be.
+
+# Module 2.3
+
+This module is about metadata. There probably won't be much map making.
+
+## CDC 2.3
+
+We start by adding `HC_combo.shp`. It's a bunch of points which fill up the USA including Alaska and Hawaii, and the attribute table has the names of health facilities, sales volume, and employees, along with a few identifiers. There are a lot of points, 260,884 entries. I even found the hospital next to my elementary school. I'm supposed to see some metadata like a summary and a license but I can't see that in QGIS. That's annoying. It might undermine this module. I only see metadata about coordinates and units. My guess is this is another case of file format issues.
+
+## QGIS
+
+I've been looking around and the metadata tools are not very clear what they are. There's a built in tool but it doesn't seem to be doing anything... here's a lot of 404 not found errors when I try updating the metadata stuff through the web button. I don't know what's going on so I'm just moving on.
