@@ -133,3 +133,21 @@ I learned how to interact with the spacial aspect of the data. I ran into some i
 This module is about working with the attributes table, adding new fields and populating their data with the field calculator. I had to do some of that in the previous module so I'm expecting this to be not so unfamiliar. I'm excited to see how the field calculator works in more detail.
 
 There's a mention of schema.ini which seems to be a direct tabular editor outside of the GIS program. That seems interesting, I'll keep my eye out for it in the tutorial. ne mentioned application is changing the field type without repopulating the data. That seems like something QGIS should be able to do but I won't know until I try.
+
+## CDC 2.2
+
+We start with NY census tracts from 2010. The data includes population counts total and ranged 0-4, 5-17, etc. We are going to add a data field for area, the area of the tract. Whereas there seems to be a way to populate an existing field with this information in ArcGIS, in QGIS it is done in the field calculator. The calculation expression is just `$area`. I had to set the project units to miles and square miles manually outside the field calculator. I want a map where the larger tracts are darker and the smaller tracts are lighter, just to show that area is properly calculated, so I do that.
+
+Up next we will calculate what percentage of the total population is over 65. First we select only populated tracts.
+
+I tried the vector selection vs extraction and saw the difference. Extraction creates a new layer, selection only selects parts of the current layer. That is good to know, maybe this solves some of the issues I was facing before.
+
+I was able to make a field for percentage of population over 65. I can export that as a map too.
+
+Up next we will correct some misspelled county names. One of the analysis tools is to list all unique values so I can do that to see if any look misspelled. I am not familiar with NY counties (being a lifelong Californian) but the ones we are looking for are "Eri4" and "Esex." I don't see a count of these (the report is saved in the `reports` folder) but "Esex" has only one occurrence so I change it manually to "Essex." I don't think QGIS has a find and replace feature, but I can write a simple expression `if("NAMELSAD10" is 'Eri4 County', 'Erie County', "NAMELSAD10")` for the field calculator to fix the other one. I learned here that double quotes means field value and single quotes means string literal, good to know.
+
+The field calculator runs Python. I still haven't bothered learning Python but I've heard over and over again that it's super easy to learn, so I expect it to be super easy to learn. For now that's the end of the module.
+
+## Conclusion
+
+I got some practice with the field calculator. I made a map showing tract area in NY and then showing tracts by population percent over 65 years old. The field calculator is definitely powerful and I'm sure I will be able to use it for lots of stuff. I've known how to do fancy calculations in excel for as long as I can remember and this feels a lot like that so I know how powerful the field calculator can be.
