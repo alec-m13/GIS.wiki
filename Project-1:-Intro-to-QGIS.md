@@ -105,3 +105,25 @@ At this point I am supposed to invert the selection to select unemployment by <5
 ## Conclusion
 
 Joining tables was pretty straightforward, especially since the data was primed for joining. Selecting is different in QGIS than in ArcGIS, but the fundamental feature of this module had a direct equivalent so I was able to do that. I made a map of NY state which highlights census tracts with over 50% unemployment. These are very few and very small so the map is hard to read, it would be better to split into zoomed in portions and show those, but that seems beyond the current module so I won't do it.
+
+# Module 2.1
+
+It looks like this module will have us join point data to polygon data. Also more fundamentally we will be learning how to use the spatial aspect of GIS data, so answering questions like how many hospitals are in a region or finding the closest thing. The module talks about topology, and I know the mathematician's version of [topology](https://en.wikipedia.org/wiki/Topology), so that's exciting. Since the data is polygonal it probably helps that I know [cell structures](https://en.wikipedia.org/wiki/CW_complex) too. There's also talk of [cardinality](https://en.wikipedia.org/wiki/Cardinality) which I am very familiar with. This seems like a fun module learning how to utilize spatial information.
+
+## CDC 2.1
+
+We are going to add information about businesses of interest to census tracts. We start by adding the Minnesota tracts, `MN_Tracts_2010.shp`. This file has a lot of data about the tracts like population, education, family, etc. Then we add `MD_USA_CANADA.shp` which is all McDonald's locations in the US and Canada. No surprise there are a lot of them. I don't see any information about them though, just their locations.
+
+We don't start by converting the coordinates of the McDonald's locations to Minnesota coordinates, maybe we will do this after removing the non-Minnesotan locations. Instead we start by selecting all locations which are within 2 miles of Minnesota. I don't see a one-step analogue in QGIS, but I can create a buffer of Minnesota + 2 miles and then intersect the restaurant locations with that, so I do that. That brought it down to 238 locations, much more manageable than the 15k+ previously. Now we export the locations as a file and set the coordinates to MN local.
+
+Up next is to select census tracts which contain a McDonald's restaurant. I did it and at first thought it didn't work, but the tracts which contain McDonald's also happen to be the smallest tracts and I just didn't see them highlighted. That totally makes sense since the small tracts are where lots of people live.
+
+The module posed a question which I will try to answer here. The question is what is the median income of tracts which contain a McDonald's vs those which do not. The answer is $56,235.47 for those which do and $60,786.89 for those which don't. I had to change a setting about invalid geometry to run the difference algorithm to get the tracts which do not contain a McDonald's. That seems alarming but I'll just come back to it if it causes issues later since I don't really know what to do to not get that error right now.
+
+Now to add an attribute to the tracts so that they have a count of McDonald's restaurants which they contain. This seems to be through the "Join attributes by location (summary)" process. That added a column called `FID_count` with the count of McDonald's restaurants in tracts which contain restaurants, but with `NULL` in those which do not. I don't know how to fix that with the table join but I can use the attribute field calculator to create a new column and fix it that way. I use the expression `if("FID_count" IS NULL, 0, "FID_count")` to change null to 0 and keep the numbers. This I save to a new attribute called `MD_ct` and then I delete the `FID_count` column.
+
+That's the end of this module, so I will make a map out of it. I will color the census tracts by how many McDonald's restaurants they contain. I even added an overlay for the St. Paul region.
+
+## Conclusion
+
+I learned how to interact with the spacial aspect of the data. I ran into some issues with shapes being not properly defined, but I will probably be able to figure out how to deal with that with practice. For now I was able to successfully append the count of McDonald's restaurants to a Minnesota census tract map and I am happy with that.
