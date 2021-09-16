@@ -38,6 +38,6 @@ I could have chosen different colors to make the locations stand out more, but I
 
 Learned how to use the field calculator. Took some census data from NY which had population counts and computed the area and a population percentage in each tract.
 
-<figure><a href="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/tracts_area.pdf"><img src="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/tracts_area.svg height="350"></a><caption>Census tracts in NY by area</caption></figure>
+<figure><a href="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/tracts_area.pdf"><img src="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/tracts_area.svg" height="350"></a><caption>Census tracts in NY by area</caption></figure>
 
-<figure> <a href="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/pct_65p.pdf"><img src="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/pct_65p.svg height="350"></a><caption>Census tracts in NY by percentage of population over 65</caption></figure>
+<figure> <a href="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/pct_65p.pdf"><img src="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/pct_65p.svg" height="350"></a><caption>Census tracts in NY by percentage of population over 65</caption></figure>
