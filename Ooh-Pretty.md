@@ -26,3 +26,10 @@ Learned how to join data tables and select vector layers from attribute value.
 <figure><a href="https://github.com/alec-m13/GIS/blob/737c9a3eccda1c363c5c68a737c5945e30d86d8d/Module_1/Module_1_4/rendered/unemp_gt50.pdf"><img src="https://github.com/alec-m13/GIS/blob/737c9a3eccda1c363c5c68a737c5945e30d86d8d/Module_1/Module_1_4/rendered/unemp_gt50.svg" height="350"></a><caption>NY State Census Tracts with Unemployment At Least 50%</caption></figure>
 
 It's hard to see because the tracts are so small and there are so few with such high unemployment, but there are a few in NYC and a few on the Western edge of the state.
+
+# [2.1](https://github.com/alec-m13/GIS/wiki/Project-1:-Intro-to-QGIS#module-21)
+
+Learned how to utilize the spacial aspect of data. Appended the count of McDonald's restaurants to Minnesota census tracts and made a map to show it.
+<figure><a href="https://github.com/alec-m13/GIS/blob/78dcfbef9fd0b74e8ebecd2dc80ea6f9d37e848d/Module_2/Module_2_1/rendered/MN_cns_trct_MD_ct.pdf"><img src="https://github.com/alec-m13/GIS/blob/78dcfbef9fd0b74e8ebecd2dc80ea6f9d37e848d/Module_2/Module_2_1/rendered/MN_cns_trct_MD_ct.svg" height="350"></a><caption>McDonald's restaurant locations per Minnesota census tract</caption></figure>
+
+I could have chosen different colors to make the locations stand out more, but I couldn't resist the temptation to use McDonald's colors and those are yellow and red. Also this is my first overlay.
