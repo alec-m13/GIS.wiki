@@ -127,3 +127,9 @@ That's the end of this module, so I will make a map out of it. I will color the 
 ## Conclusion
 
 I learned how to interact with the spacial aspect of the data. I ran into some issues with shapes being not properly defined, but I will probably be able to figure out how to deal with that with practice. For now I was able to successfully append the count of McDonald's restaurants to a Minnesota census tract map and I am happy with that.
+
+# Module 2.2
+
+This module is about working with the attributes table, adding new fields and populating their data with the field calculator. I had to do some of that in the previous module so I'm expecting this to be not so unfamiliar. I'm excited to see how the field calculator works in more detail.
+
+There's a mention of schema.ini which seems to be a direct tabular editor outside of the GIS program. That seems interesting, I'll keep my eye out for it in the tutorial. ne mentioned application is changing the field type without repopulating the data. That seems like something QGIS should be able to do but I won't know until I try.
