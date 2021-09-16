@@ -33,3 +33,11 @@ Learned how to utilize the spacial aspect of data. Appended the count of McDonal
 <figure><a href="https://github.com/alec-m13/GIS/blob/78dcfbef9fd0b74e8ebecd2dc80ea6f9d37e848d/Module_2/Module_2_1/rendered/MN_cns_trct_MD_ct.pdf"><img src="https://github.com/alec-m13/GIS/blob/78dcfbef9fd0b74e8ebecd2dc80ea6f9d37e848d/Module_2/Module_2_1/rendered/MN_cns_trct_MD_ct.svg" height="350"></a><caption>McDonald's restaurant locations per Minnesota census tract</caption></figure>
 
 I could have chosen different colors to make the locations stand out more, but I couldn't resist the temptation to use the classic yellow and red. Also this is my first overlay.
+
+# [2.2](https://github.com/alec-m13/GIS/wiki/Project-1:-Intro-to-QGIS#module-22)
+
+Learned how to use the field calculator. Took some census data from NY which had population counts and computed the area and a population percentage in each tract.
+
+<figure><a href="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/tracts_area.pdf"><img src="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/tracts_area.svg height="350"></a><caption>Census tracts in NY by area</caption></figure>
+
+<figure> <a href="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/pct_65p.pdf"><img src="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/pct_65p.svg height="350"></a><caption>Census tracts in NY by percentage of population over 65</caption></figure>
