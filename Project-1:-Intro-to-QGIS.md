@@ -163,3 +163,23 @@ We start by adding `HC_combo.shp`. It's a bunch of points which fill up the USA 
 ## QGIS
 
 I've been looking around and the metadata tools are not very clear what they are. There's a built in tool but it doesn't seem to be doing anything... here's a lot of 404 not found errors when I try updating the metadata stuff through the web button. I don't know what's going on so I'm just moving on.
+
+# Module 2.4
+
+This module looks to be about generic geoprocessing tools. We will get to start forming our own data layers by intersecting, dissolving, buffering, etc.
+
+## CDC 2.4
+
+I start by setting the project's coordinates to NY, specifically `NAD_1983_UTM_Zone_18N`. My only option is `NAD_1983_2011_UTM_Zone_18N` so I choose that. Then I add the three data sources `NY_FQHCs_Rural.shp`, `NY_FQHCs_Unknown.shp`, and `NY_FQHCs_Urban.shp`. I was able to merge the three into one layer and save it as one shapefile.
+
+Now I load the last data, `NY_Counties.shp`, and check that the coordinates all agree. The merged dataset is in global coordinates so I project it to NY coordinates.
+
+Up next will be dissolving county lines and leaving just the boundaries of EMS regions. Dissolution was straightforward and now I see 18 regions. I select Central NY zone by selecting by attribute `EMS_region` with a value of `Central New York`. I export the selection as a shapefile, now I have just the one EMS region.
+
+I need to clip the health centers to just the region selected above. I have done this before so it is familiar and simple to do. Now I have just the one region with just the health centers in that region.
+
+Up next is to find areas which are more than ten miles away from a health center. This concludes the module.
+
+## Conclusion
+
+The geoprocessing tools are powerful and easy to use, which is great. The final map is a little misleading because it is areas of central NY which are within ten miles of a *central NY* FQHC, not just any FQHC, but that was just how the module order went because the goal is to practice with the tools. I could just as easily have included health centers in NY but not in central NY, but which happen to be within ten miles of central NY.
