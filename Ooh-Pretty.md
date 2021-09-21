@@ -41,3 +41,9 @@ Learned how to use the field calculator. Took some census data from NY which had
 <figure><a href="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/tracts_area.pdf"><img src="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/tracts_area.svg" height="350"></a><caption>Census tracts in NY by area</caption></figure>
 
 <figure> <a href="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/pct_65p.pdf"><img src="https://github.com/alec-m13/GIS/blob/161ce07e330df674cfaef7993bd0033128387b0f/Module_2/Module_2_2/rendered/pct_65p.svg" height="350"></a><caption>Census tracts in NY by percentage of population over 65</caption></figure>
+
+# [2.4](https://github.com/alec-m13/GIS/wiki/Project-1:-Intro-to-QGIS#module-24)
+
+Practiced with some geoprocessing tools. Dissolved NY counties into EMS regions. Combined urban, rural, and unknown FQHCs statewide into a statewide list of health centers, clipped that to just Central NY EMS region, and found which parts of Central NY are within 10 miles of a Central NY health center.
+
+<figure><a href="https://github.com/alec-m13/GIS/blob/39ac46619a0a50d94c4b4fe4b24a782e4c41186a/Module_2/Module_2_4/rendered/Central_NY_FQHC_10mi.pdf"><img src="https://github.com/alec-m13/GIS/blob/39ac46619a0a50d94c4b4fe4b24a782e4c41186a/Module_2/Module_2_4/rendered/Central_NY_FQHC_10mi.svg" height="350"></a><caption>Central NY within 10 miles of a Central NY FQHC</caption></figure>
