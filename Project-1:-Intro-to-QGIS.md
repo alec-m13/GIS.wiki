@@ -183,3 +183,17 @@ Up next is to find areas which are more than ten miles away from a health center
 ## Conclusion
 
 The geoprocessing tools are powerful and easy to use, which is great. The final map is a little misleading because it is areas of central NY which are within ten miles of a *central NY* FQHC, not just any FQHC, but that was just how the module order went because the goal is to practice with the tools. I could just as easily have included health centers in NY but not in central NY, but which happen to be within ten miles of central NY.
+
+# Module 2.5
+
+This module is about geocoding. I should, after it, know how to convert addresses to geospatial coordinates. I expect the tool to be different in QGIS than ArcGIS but this is a pretty fundamental feature so hopefully my version has full functionality.
+
+## CDC 2.5
+
+I start by opening a file with all 3,999 retailer locations in Maryland in 2016 which accepted SNAP. They are saved with addresses but no coordinate locations so I have to assign those. I installed the plugin `MMQGIS` and assigned the locations that way. I can't get QGIS to recognize the street file so I had to use the online address matching tool. This took a long time and it mismatched some points but most of them look ok. A lot of the tutorial involves specific geocoding tools which it looks like QGIS simply doesn't have, or at least which I can't find in QGIS, so I have to skip the sections about matching by hand.
+
+I am also tasked with assigning metadata, specifically a summary of the shapefile. I do that and am now finished with the module.
+
+## Conclusion
+
+I did some geocoding in this module. I couldn't open the intended street file so I had to use a generic online tool, and that seems to have skipped a major part of the process, but reading about it I would have imported the file as a layer and used it for the MMQGIS tool. If I could open the file in QGIS I would have done so but I couldn't. Anyway I got the coordinates of (most of) the retailers in Maryland in 2016 which accepted SNAP benefits.
