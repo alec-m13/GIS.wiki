@@ -197,3 +197,21 @@ I am also tasked with assigning metadata, specifically a summary of the shapefil
 ## Conclusion
 
 I did some geocoding in this module. I couldn't open the intended street file so I had to use a generic online tool, and that seems to have skipped a major part of the process, but reading about it I would have imported the file as a layer and used it for the MMQGIS tool. If I could open the file in QGIS I would have done so but I couldn't. Anyway I got the coordinates of (most of) the retailers in Maryland in 2016 which accepted SNAP benefits.
+
+# Module 3.1
+
+This module is about network analysis. Network here essentially means [graph](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)) but with geospatial information attached to the nodes and edges. I am excited to do network analysis since it is right up my alley as a mathematician. The tools will probably be fairly different but QGIS has a network analysis tab build into the toolbox so it should be capable of the tasks in this module.
+
+## CDC 3.1
+
+The overall goal here is to find what percentage of the NY population lives within a 15 minute drive to a Rite-Aid pharmacy. That is an impressive calculation and I'm excited to pull it off.
+
+I start by setting the right coordinates. This is pretty familiar so that's good. Then I add NY state and pharmacies in NY. The state works perfectly but the locations aren't showing up. I have to set the XY from the table like before in module 1.3. I did that and see the businesses, but they don't line up quite right. It's close but definitely not perfect. Ah, I checked the attribute table and some businesses are not actually in New York state. The data includes surrounding states too, so that explains why there are points outside the boundaries. Ok sounds convincing enough, moving on. I saved the data as a shapefile in NY coordinates.
+
+One of the fields of the business data is called `CONAME` which is company name, and one option is `RITE AID`. I select just those and export to a new shapefile. It looks like the module wanted me to do the selection before the XY, but I did XY first. I can't go back and do the table because now QGIS only offers to open the full shapefile, but that's fine. Now I have a shapefile of Rite Aid locations in and near NY state.
+
+It's time to do some network analysis. I'm skipping the network analysis toolbar setup because it is built directly into QGIS. It didn't start off well, though, because the given street data is not working with QGIS. I'm going to give up on trying to open it and instead try to find another source. All I want is streets of NY state so I should be able to find that easily enough... I found a source. The New York state government has a creative commons-accessible [page](http://gis.ny.gov/gisdata/inventories/details.cfm?DSID=932) with streets in the state. I'm going to try using that instead. I got it! I downloaded the geodatabase and opened it in QGIS and now I see all the streets of NY state. Awesome!
+
+Now to do a service area. There is a tool in QGIS for this so I'll use that. Some of the parameters are different but the important ones are the same. I had it compute a service area with time, 900 seconds (15 minutes), in the forwards direction. This took a very long time and ultimately froze my computer but I tried it again. It definitely isn't working right. Many places look correct but there are a lot of dead ends which should not be dead ended. It looks like it is ignoring very many roads, and even the same road but in different directions, missing most accessible streets. Oh well, I have some data and I can figure out what went wrong later.
+
+One of the available files is population weighted census tract centroids. We will use these to count people. I select all centroids which intersect the Rite Aid layer. That didn't select anything and then QGIS crashed again. This process is just too much for my computer I guess. I think I'll try it again but on a single county instead.
