@@ -222,4 +222,4 @@ I want to try this same task with just one county so that my computer stops cras
 
 First I select the county layer by attribute to select Cattaraugus county. Then I clip the layers with the selection to get a new set of layers: Cattaraugus county, the streets of Cattaraugus county, the census centroids in Cattaraugus county, and the Rite Aids in Cattaraugus county. Later I will probably want to buffer the county so as to allow residents to go to a Rite Aid in a different county, but for now it's all just clipped to within county limits.
 
-I run the network analysis. It took mere seconds and looks correct! That's a great sign. I'll export this map since it is the first successful network analysis I was able to do.
+I run the network analysis. It took mere seconds and looks correct! That's a great sign. I'll export this map since it is the first successful network analysis I was able to do. I took the service area, split it into components, and then took the convex hull of the components to get the shaded areas.
