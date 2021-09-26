@@ -53,3 +53,8 @@ Practiced with some geoprocessing tools. Dissolved NY counties into EMS regions.
 Geocoded a list of particular retailers, getting their locations from their addresses.
 
 <figure><a href="https://github.com/alec-m13/GIS/blob/94299615ea153710f1300f2e7cc9115eb47c45a0/Module_2/Module_2_5/rendered/snap.pdf"><img src="https://github.com/alec-m13/GIS/blob/94299615ea153710f1300f2e7cc9115eb47c45a0/Module_2/Module_2_5/rendered/snap.svg" height="350"></a><caption>Maryland Retailers which Accepted SNAP Benefits, 2016</caption></figure>
+
+# [3.1](https://github.com/alec-m13/GIS/wiki/Project-1:-Intro-to-QGIS#module-31)
+
+This one was fun because my computer couldn't handle the calculation required, to find all census tracts in NY state whose centroids lie within a 15 minute drive from a Rite Aid pharmacy. I had to come up with ways to simplify the process. First I localized by clipping everything to one county, Cattaraugus county, chosen because it has lots of space, a few Rite Aids, several census tracts, and not too many roads. Here is the result of that:
+<figure><a href="https://github.com/alec-m13/GIS/blob/de70ecae86d7a2e9787a197b44242755d766a440/Module_3/Module_3_1/rendered/Cattaraugus.pdf"><img src="https://github.com/alec-m13/GIS/blob/de70ecae86d7a2e9787a197b44242755d766a440/Module_3/Module_3_1/rendered/Cattaraugus.png" height="350"></a><caption>Parts of Cattaraugus County Within 15 Minutes of a Rite Aid Pharmacy</figure>
