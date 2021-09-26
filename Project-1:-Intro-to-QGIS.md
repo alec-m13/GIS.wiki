@@ -215,3 +215,11 @@ It's time to do some network analysis. I'm skipping the network analysis toolbar
 Now to do a service area. There is a tool in QGIS for this so I'll use that. Some of the parameters are different but the important ones are the same. I had it compute a service area with time, 900 seconds (15 minutes), in the forwards direction. This took a very long time and ultimately froze my computer but I tried it again. It definitely isn't working right. Many places look correct but there are a lot of dead ends which should not be dead ended. It looks like it is ignoring very many roads, and even the same road but in different directions, missing most accessible streets. Oh well, I have some data and I can figure out what went wrong later.
 
 One of the available files is population weighted census tract centroids. We will use these to count people. I select all centroids which intersect the Rite Aid layer. That didn't select anything and then QGIS crashed again. This process is just too much for my computer I guess. I think I'll try it again but on a single county instead.
+
+## Customizing the Task
+
+I want to try this same task with just one county so that my computer stops crashing. I start by adding labels to the county layer so I can see the county names then scroll around for one with a lot of distance and a few Rite Aid locations and census tracts. Cattaraugus county looks good. I am going to clip all the layers (county, streets, Rite Aids, and census tract centroids) to just Cattaraugus county and then try again.
+
+First I select the county layer by attribute to select Cattaraugus county. Then I clip the layers with the selection to get a new set of layers: Cattaraugus county, the streets of Cattaraugus county, the census centroids in Cattaraugus county, and the Rite Aids in Cattaraugus county. Later I will probably want to buffer the county so as to allow residents to go to a Rite Aid in a different county, but for now it's all just clipped to within county limits.
+
+I run the network analysis. It took mere seconds and looks correct! That's a great sign. I'll export this map since it is the first successful network analysis I was able to do.
