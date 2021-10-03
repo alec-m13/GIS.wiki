@@ -61,3 +61,10 @@ This one was fun because my computer couldn't handle the calculation required, t
 
 Then I found a simpler version of street data and was able to compute the service area from it. I couldn't process that layer in any way since my computer kept crashing but at least I got the layer.
 <figure><a href="https://github.com/alec-m13/GIS/blob/6d90c3f7a4c3d36a7a7f27d5fcaeac77ad029ec9/Module_3/Module_3_1/rendered/riteaid_15min_network.png"><img src="https://github.com/alec-m13/GIS/blob/6d90c3f7a4c3d36a7a7f27d5fcaeac77ad029ec9/Module_3/Module_3_1/rendered/riteaid_15min_network.png" height="350"></a><caption>Parts of NY Within 15 Minutes of a Rite Aid</caption></figure>
+
+# [3.2](https://github.com/alec-m13/GIS/wiki/Project-1:-Intro-to-QGIS#module-32)
+
+This module involved computing spatial analysis/raster data from the liquor stores in Louisiana.
+<figure><a href="https://github.com/alec-m13/GIS/blob/a46769f1ad149e0ec6d466a876edca5bda4af955/Module_3/Module_3_2/rendered/liquor_heatmap.pdf"><img src="https://github.com/alec-m13/GIS/blob/a46769f1ad149e0ec6d466a876edca5bda4af955/Module_3/Module_3_2/rendered/liquor_heatmap.svg" height="350"></a><caption>Heatmap of Liquor Stores in Louisiana</caption></figure>
+<figure><a href="https://github.com/alec-m13/GIS/blob/a46769f1ad149e0ec6d466a876edca5bda4af955/Module_3/Module_3_2/rendered/liquor_heatmap_with_stores.pdf"><img src="https://github.com/alec-m13/GIS/blob/a46769f1ad149e0ec6d466a876edca5bda4af955/Module_3/Module_3_2/rendered/liquor_heatmap_with_stores.svg" height="350"></a><caption>Heatmap of Liquor Stores in Louisiana with Locations</caption></figure>
+<figure><a href="https://github.com/alec-m13/GIS/blob/a46769f1ad149e0ec6d466a876edca5bda4af955/Module_3/Module_3_2/rendered/liquor_store_mean.pdf"><img src="https://github.com/alec-m13/GIS/blob/a46769f1ad149e0ec6d466a876edca5bda4af955/Module_3/Module_3_2/rendered/liquor_store_mean.svg" height="350"></a><caption>Density of Liquor Stores in Louisiana</caption></figure>
