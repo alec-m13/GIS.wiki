@@ -237,3 +237,21 @@ I don't know why the service area is so slow to load. Even drawing it in QGIS ta
 ## Conclusion
 
 This was supposed to be a simple network analysis. Find the census tract centroids which are within 15 minutes of a Rite Aid in NY state. It turns out my computer can't handle all that data at once, so I restricted to one county (Cattaraugus county) and did the computation successfully there. Then I tried a few things at the statewide level but couldn't actually finish the task. Finishing this task has made it onto my list of projects to work on after I finish the CDC tutorial.
+
+# Module 3.2
+
+This module is about spatial analysis. There are some tools specialized for raster data so that's interesting. So far we have only used vectors. There are several density tools, kernel density looks especially interesting. There's also interpolation and zonal specifics. Zonal specifics looks like a blend of raster and vector. This module should teach me quite a few analysis tools.
+
+## CDC 3.2
+
+I start by loading the counties of Louisiana. These are in a particular coordinate choice `NAD83/UTM zone 15N` which covers Louisiana so I choose these. Then I load a `.dbf` containing the liquor stores of Louisiana and add a points layer from it, reprojecting it to the LA coordinates. I save it as a shapefile.
+
+The first task is to create a point density raster layer from the liquor stores. I can't find a raster version of this in QGIS, but there is a group by density function here. That's a neat tool but it's not raster so I won't use it. Instead I'll move on to the kernel heatmap and try getting that to work.
+
+I got it to work. It is weighted by sales volume. I'll export the heat map set against the state.
+
+Up next is zonal statistics. I choose the heatmap as the raster layer, the counties as the zone, and calculate count, sum, and mean.
+
+## Conclusion
+
+This one was pretty simple. I couldn't find an analogue of the plain point density, but I was able o do a heatmap and zonal statistics. These worked well. I'm still not confident in working with raster data, but I have a feeling I will always prefer vector just because of how I think about shapes.
