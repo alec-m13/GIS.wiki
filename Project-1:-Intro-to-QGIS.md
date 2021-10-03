@@ -255,3 +255,27 @@ Up next is zonal statistics. I choose the heatmap as the raster layer, the count
 ## Conclusion
 
 This one was pretty simple. I couldn't find an analogue of the plain point density, but I was able o do a heatmap and zonal statistics. These worked well. I'm still not confident in working with raster data, but I have a feeling I will always prefer vector just because of how I think about shapes.
+
+# Module 3.3
+
+This module is about proximity relationships and geographic accessibility. I am very excited for this one. The tools look like what I was using trying to do module 3.1 but on a smaller scale so hopefully they will work this time.
+
+All of this theory about distances and topology is very familiar to me from my mathematical background. The concept of a [metric](https://en.wikipedia.org/wiki/Metric_space) is exactly the math version of this.
+
+## CDC 3.3
+
+The goal for part 1 is clear: of the population of Twin Cities MN which is below the poverty level, I will compute the percentage which lives within half a mile by road of a federally qualified health center.
+
+I start by adding the census tracts for Twin Cities and setting appropriate coordinates. Then I add population weighted tract centroids and FQHCs.
+
+The first processing step is to take a Euclidean half mile buffer around the health centers. I dissolved this all because I am using it as a cutter shape for later analysis, I don't care to distinguish which health center is in which part of the buffer. Also presumably the dissolved shapefile is simpler and a smaller file since it carries less information than a nondissolved buffer.
+
+To do the network analysis I have to find and load a streets layer. I found a source from the [Minneapolis city government](https://gisdata.mn.gov/dataset/us-mn-state-metrogis-trans-road-centerlines-gac) which looks perfect for this task. I clipped it to the city layer and now have the streets of Twin Cities as a shapefile.
+
+Now to compute the half mile service area according to streets. I changed the project units to miles and acres so as to compute this. The plugin for computing iso areas is still not working, but I remember reading that it hasn't been updated for a while and doesn't work with QGIS anymore. So I'll try the service area line layer and take my own concave hull of the result.
+
+Changing project units didn't work, so I swapped them back to meters and did the analysis with the meter value instead. That's `804.672` meters. This gave me a nice network. I even preclipped the roads to the half mile buffer to make the algorithm quicker and it was very fast. Now to split into components and take hulls. There are 23 components, interesting to compare with the 56 FQHCs. I ran a nearest-neighbor algorithm with a parameter of 3, so 3 nearest neighbors, and split by component. This was not particularly quick but was done in 5 minutes and looks pretty good. I'll export this picture since it is what I was trying to do with NY state earlier in module 3.1.
+
+There's a lot about the network analyst setup which doesn't apply to me since I am using QGIS. I have to skip that and I'm starting to calculate the populations. First I do the Euclidean buffer, selecting tracts with centroids in that region. I choose to retain only the relevant fields `TotBelow` and `TotPop16`. Taking the sum of `TotBelow`, the population below poverty level, gives 68,484. That's how many people in Twin Cities who live within half a mile Euclidean of a FQHC, modulo their address being equivalent to their tract centroid.
+
+I can sum the total over the whole Twin Cities and that is 157,145 below poverty level. Therefore this calculation gives an answer of %44. Repeating with the network half mile areas instead gives 24,493 or 9%. This is significantly lower than what the module expected, but that's not surprising since I have a different way of generating the polygons. Mine is a lower end estimate, and if I took the convex hull that would be a larger estimate.
