@@ -233,3 +233,7 @@ The way I did it previously, by computing components and then taking hulls, won'
 My next idea was to not actually compute a polygon layer. It might count as cheating but I just set the line thickness to pretty thick on the service area layer. The rendered lines overlap into nice polygons, so I rendered that and exported it. There's no way this will work as an svg or a pdf, there's millions of street segments and it would try to include every part. I just exported to png only. This took about an hour but it's done now.
 
 I don't know why the service area is so slow to load. Even drawing it in QGIS takes a long time. The street layer it came from is so much faster, I'm not sure what's wrong with the service layer. I would think the service layer has less geometry so should be faster, but it also has more attributes so maybe that makes it slower somehow? Either way I think my time is better spent moving on and then trying to complete this task after I get a little more experience.
+
+## Conclusion
+
+This was supposed to be a simple network analysis. Find the census tract centroids which are within 15 minutes of a Rite Aid in NY state. It turns out my computer can't handle all that data at once, so I restricted to one county (Cattaraugus county) and did the computation successfully there. Then I tried a few things at the statewide level but couldn't actually finish the task. Finishing this task has made it onto my list of projects to work on after I finish the CDC tutorial.
