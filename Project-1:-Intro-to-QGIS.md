@@ -272,10 +272,54 @@ The first processing step is to take a Euclidean half mile buffer around the hea
 
 To do the network analysis I have to find and load a streets layer. I found a source from the [Minneapolis city government](https://gisdata.mn.gov/dataset/us-mn-state-metrogis-trans-road-centerlines-gac) which looks perfect for this task. I clipped it to the city layer and now have the streets of Twin Cities as a shapefile.
 
-Now to compute the half mile service area according to streets. I changed the project units to miles and acres so as to compute this. The plugin for computing iso areas is still not working, but I remember reading that it hasn't been updated for a while and doesn't work with QGIS anymore. So I'll try the service area line layer and take my own concave hull of the result.
+Now to compute the half mile service area according to streets. I changed the project units to miles and acres so as to compute this. The plugin for computing isoareas is still not working, but I remember reading that it hasn't been updated for a while and doesn't work with QGIS anymore. So I'll try the service area line layer and take my own concave hull of the result.
 
 Changing project units didn't work, so I swapped them back to meters and did the analysis with the meter value instead. That's `804.672` meters. This gave me a nice network. I even preclipped the roads to the half mile buffer to make the algorithm quicker and it was very fast. Now to split into components and take hulls. There are 23 components, interesting to compare with the 56 FQHCs. I ran a nearest-neighbor algorithm with a parameter of 3, so 3 nearest neighbors, and split by component. This was not particularly quick but was done in 5 minutes and looks pretty good. I'll export this picture since it is what I was trying to do with NY state earlier in module 3.1.
 
 There's a lot about the network analyst setup which doesn't apply to me since I am using QGIS. I have to skip that and I'm starting to calculate the populations. First I do the Euclidean buffer, selecting tracts with centroids in that region. I choose to retain only the relevant fields `TotBelow` and `TotPop16`. Taking the sum of `TotBelow`, the population below poverty level, gives 68,484. That's how many people in Twin Cities who live within half a mile Euclidean of a FQHC, modulo their address being equivalent to their tract centroid.
 
 I can sum the total over the whole Twin Cities and that is 157,145 below poverty level. Therefore this calculation gives an answer of %44. Repeating with the network half mile areas instead gives 24,493 or 9%. This is significantly lower than what the module expected, but that's not surprising since I have a different way of generating the polygons. Mine is a lower end estimate, and if I took the convex hull that would be an upper estimate. I did the convex version and got a count of 51,763 or 33%, which agrees with my expectation.
+
+### CDC 3.3 Part 2
+
+Part 2 is about geographic access to pharmacies and pharmacists. I will be computing statewide average distance to the nearest 5 pharmacies, both Euclidean and road-based.
+
+I start by adding the state counties, census tract population-weighted centroids, and pharmacies from the Centers for Medicare and Medicaid Services National Plan and Provider Enumeration System.
+
+I will have to look around for an analogue to the Generate Near Table tool. I found a distance to nearest hub, which seems related but only finds the nearest feature and doesn't allow for network analysis. The distance matrix tool seems correct and with it I created a table of data, each containing a link from one census tract to one pharmacy and the distance (in meters, Euclidean) between them. I can convert them to miles. Taking a straight average of these distances gives a value just under 3, so the average Euclidean distance from each census tract population centroid to the nearest 5 pharmacies is just under 3 miles. The tutorial says the number is just over 3 miles, so those agree very well (2.97 to 3.01).
+
+Now to try again using the street network distance instead of Euclidean distance. First I have to find the streets of Minnesota. I found a file from [Minnesota geospatial commons](https://gisdata.mn.gov/dataset/trans-roads-centerlines) with all the public and some private roads in the state, this looks like what I want. It looks much smaller than the New York equivalent which makes sense since there are fewer people and should mean my computer should be able to handle it. One of the files is called `Primary_Routes_in_Minnesota` and it looks like exactly that, so that's good. I still can't see the metadata about this file which is s a little alarming but I don't need it so it's ok for now.
+
+Now to make a cost matrix. The QNEAT3 plugin has features for this so hopefully those will work. None of them seem to have an option for setting how many matches, so that might cause issues. First I'll run it and see if I can even get the once-through to work. I'm fully expecting it to either crash or take a very long time, but here goes.
+
+After about an hour of processing I now have a table with over 5 million entries. I have a feeling this computed the shortest route from every census tract centroid to every pharmacy in Minnesota. I had the option to do just the table or the shapefile and I chose just the table in case it got too big. I'm glad I did that.
+
+### Extra Steps
+
+I'm going to take the opportunity to do some table manipulations. This file is over 3GB and most of the information is not worth keeping. I want to select the smallest 5 links from every centroid and toss the rest, then I want to join them to the shapefile with population centroids. That way I can recover most of the memory space taken by the result of this calculation while still retaining the information I want from it.
+
+The first thing I want to do is cut out the columns I don't need. There are 6 fields but I only need 3: tract id, pharmacy id, and total cost. So I do this. I can do it straight from the properties dialog and save the change. This cut down the file size to 2.9GB, not much of a decrease but still a little better. Now the only fields are `origin_id`, `destinatio` (sic), and `total_cost`.
+
+I looked around for other people who have had this task and it looks like I should be using SQL to process this giant table. I don't currently know SQL but I actually want SQL to be my next learning language (after this one, GIS, which is my first in the series). So why not do a little learning of SQL for this task?
+
+The thing I found was [this](https://gis.stackexchange.com/questions/404876/the-distance-between-the-points-of-two-layers), a stack exchange question about a similar goal. At one point they run the database SQL query
+
+```
+select origin_id, destination_id, min(total_cost) as minimum_travel_cost, geometry
+from input1
+group by origin_id
+```
+
+I read a little bit of an intro to SQL tutorial and I can understand what this code does. The first row sets up the output table structure and slyly calculates the minimum total cost at the same time, the second line is the data source, and the third is how to group together by origin. My task is very similar but instead of the single min I would need the 5 minima. I found some tools which would allow that, the structure will be a little different but I'm sure I can figure it out.
+
+First I run the plain minimum SQL above to see if I can get the format right and to see how long it takes. I had to explicitly mark that there is no geometry, and when I started the execution the dialog box changed size, spawned another box, and the graphics glitched. But after a minute or two a result came up and looks correct. So that's good, at least I could successfully run a SQL command.
+
+Now to select the minimal 5. I think the easiest thing (i.e. minimal premature learning of SQL) would be to just run 5 consecutive SQL commands where the first one is the one I already did. The next one is the same but with another clause saying to omit those matches already contained in the first result, the minimal matches.
+
+# Module 3.4
+
+This module looks to be about statistics. The purpose is to find hotspots of high blood pressure in the greater Los Angeles area, where hotspot is defined in terms of statistical Z- and P-scores. It will be interesting to see what tools QGIS has available for this.
+
+## CDC 3.4
+
+The first step is to generate population-weighted centroids from census data. This step should be exciting, weighted centroids are a powerful tool and it will be fun to know how to generate them. I start by loading the California census tracts and block groups. It's nice to see my home state again and to know that I am one of the people counted for this census data.
