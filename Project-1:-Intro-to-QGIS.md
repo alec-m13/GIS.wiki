@@ -331,6 +331,22 @@ from input2
 ```
 to remove them from the OD matrix. It worked! I removed 1334 from the original matrix. I save this new matrix and repeat. Once I have all 5 levels of shortest paths I will be able to delete the large matrix files and then join the data how I want it and process it to get the answer I am looking for.
 
+Obviously this is not the most efficient algorithm. My idea for doing it right would be to sort the original cost matrix, all 5M+ entries, by origin id first and total cost second. Then all I would have to do is extract the first 5 rows for each group by origin id. But from my limited knowledge of SQL (none before today) this seems too advanced for how much of SQL I want to learn at the moment. I'll be learning SQL soon and then maybe I could come up with a better way, but if my method works I'm happy with it.
+
+For the processing, first I union the five minima tables with SQL and order them by origin id then total cost. I couldn't get the ordering to work with
+```
+select origin_id, destinatio, total_cost
+from input1
+order by origin_id asc, total_cost desc
+```
+so I'll just not order it.
+
+Now to add some geometry. I really want to draw the lines from each centroid to each pharmacy contained in mins. Then I can scroll around and see if it looks right. There's a hub-spoke tool which looks useful here. This looks like I can get it to work if I give some geometry to the table. I can think of one way to do this, by joining the geometry according to a one-to-many join from an existing points layer. This didn't join geometry, but I can join the lat/long and create points from that so I try that. It didn't work but I was able to create a layer from the census centroids with x and y coordinates in project CRS (localized to MN), join those coordinates to the mins layer, then create points from that. So now the mins has point data too. Sweet!
+
+I got this to work, but bad news. The OD cost matrix, the giant table I've been working with all day, is not correct. Some of the lines look great but many are clearly incorrect. My guess is the network analysis just didn't work right, big bummer. I'll export the hub-spoke image though to show what happened.
+
+I have some ideas to fix this but it's going to be pretty involved. I plan to break the task up into smaller components. Maybe I can sectionalize the state roads into smaller sections and work with that. Maybe I can use the Euclidean information to help with this. Either way, I'll come back tomorrow with a new approach.
+
 # Module 3.4
 
 This module looks to be about statistics. The purpose is to find hotspots of high blood pressure in the greater Los Angeles area, where hotspot is defined in terms of statistical Z- and P-scores. It will be interesting to see what tools QGIS has available for this.
