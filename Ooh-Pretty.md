@@ -68,3 +68,21 @@ This module involved computing spatial analysis/raster data from the liquor stor
 <figure><a href="https://github.com/alec-m13/GIS/blob/a46769f1ad149e0ec6d466a876edca5bda4af955/Module_3/Module_3_2/rendered/liquor_heatmap.pdf"><img src="https://github.com/alec-m13/GIS/blob/a46769f1ad149e0ec6d466a876edca5bda4af955/Module_3/Module_3_2/rendered/liquor_heatmap.svg" height="350"></a><caption>Heatmap of Liquor Stores in Louisiana</caption></figure>
 <figure><a href="https://github.com/alec-m13/GIS/blob/a46769f1ad149e0ec6d466a876edca5bda4af955/Module_3/Module_3_2/rendered/liquor_heatmap_with_stores.pdf"><img src="https://github.com/alec-m13/GIS/blob/a46769f1ad149e0ec6d466a876edca5bda4af955/Module_3/Module_3_2/rendered/liquor_heatmap_with_stores.svg" height="350"></a><caption>Heatmap of Liquor Stores in Louisiana with Locations</caption></figure>
 <figure><a href="https://github.com/alec-m13/GIS/blob/a46769f1ad149e0ec6d466a876edca5bda4af955/Module_3/Module_3_2/rendered/liquor_store_mean.pdf"><img src="https://github.com/alec-m13/GIS/blob/a46769f1ad149e0ec6d466a876edca5bda4af955/Module_3/Module_3_2/rendered/liquor_store_mean.svg" height="350"></a><caption>Density of Liquor Stores in Louisiana</caption></figure>
+
+# [3.3](https://github.com/alec-m13/GIS/wiki/Project-1:-Intro-to-QGIS#module-33)
+
+## Part 1
+
+This calculation is to find all below-poverty-level Twin Cities residents who live within half a mile (by road) of a FQHC. Depending on convexity parameter I calculated anywhere from 24,500 to 51,800. The lower end estimate from concave polygons should be more accurate.
+
+<figure><a href="https://github.com/alec-m13/GIS/blob/8031a7d2e4c0e05b3b8de5f11ebdd71544ea790d/Module_3/Module_3_3/rendered/half_mile_polygons.pdf"><img src="https://github.com/alec-m13/GIS/blob/8031a7d2e4c0e05b3b8de5f11ebdd71544ea790d/Module_3/Module_3_3/rendered/half_mile_polygons.png" height="350"></a><caption>Twin Cities Residents Within 1/2 Mile of a FQHC, Concave</caption></figure>
+
+<figure><a href="https://github.com/alec-m13/GIS/blob/002be7c18eeff6c64813a737fb1c644acab3b528/Module_3/Module_3_3/rendered/half_mile_convex.pdf"><img src="https://github.com/alec-m13/GIS/blob/002be7c18eeff6c64813a737fb1c644acab3b528/Module_3/Module_3_3/rendered/half_mile_convex.png" height="350"></a><caption>Twin Cities Residents Within 1/2 Mile of a FQHC, Convex</caption></figure>
+
+## Part 2
+
+Here I am computing the average distance to the nearest pharmacy in Minnesota, starting by population-weighted census tract centroids and averaging over the nearest 5 pharmacies. The computation is repeated for Euclidean distance and road network distance.
+
+I had difficulty with the network analysis, the same memory issues as in module 3.1. Here is one example of a broken calculation.
+
+<figure><a href="https://github.com/alec-m13/GIS/blob/002be7c18eeff6c64813a737fb1c644acab3b528/Module_3/Module_3_3/rendered/broken_graph.pdf"><img src="https://github.com/alec-m13/GIS/blob/002be7c18eeff6c64813a737fb1c644acab3b528/Module_3/Module_3_3/rendered/broken_graph.png" height="350"></a><caption>Census Tracts Connected To 5 Nearest Pharmacies in Minnesota</caption></figure>
