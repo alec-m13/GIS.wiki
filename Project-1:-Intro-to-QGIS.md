@@ -300,7 +300,7 @@ I'm going to take the opportunity to do some table manipulations. This file is o
 
 The first thing I want to do is cut out the columns I don't need. There are 6 fields but I only need 3: tract id, pharmacy id, and total cost. So I do this. I can do it straight from the properties dialog and save the change. This cut down the file size to 2.9GB, not much of a decrease but still a little better. Now the only fields are `origin_id`, `destinatio` (sic), and `total_cost`.
 
-I looked around for other people who have had this task and it looks like I should be using SQL to process this giant table. I don't currently know SQL but I actually want SQL to be my next learning language (after this one, GIS, which is my first in the series). So why not do a little learning of SQL for this task?
+I looked around for other people who have had this task and it looks like I should be using SQL to process this giant table. I don't currently know SQL but I actually want SQL to be my next learning language (after this one, GIS, which is my first in the series). So why not try using it for this task?
 
 The thing I found was [this](https://gis.stackexchange.com/questions/404876/the-distance-between-the-points-of-two-layers), a stack exchange question about a similar goal. At one point they run the database SQL query
 
@@ -312,9 +312,24 @@ group by origin_id
 
 I read a little bit of an intro to SQL tutorial and I can understand what this code does. The first row sets up the output table structure and slyly calculates the minimum total cost at the same time, the second line is the data source, and the third is how to group together by origin. My task is very similar but instead of the single min I would need the 5 minima. I found some tools which would allow that, the structure will be a little different but I'm sure I can figure it out.
 
-First I run the plain minimum SQL above to see if I can get the format right and to see how long it takes. I had to explicitly mark that there is no geometry, and when I started the execution the dialog box changed size, spawned another box, and the graphics glitched. But after a minute or two a result came up and looks correct. So that's good, at least I could successfully run a SQL command.
+After trying a few of the suggested SQL commands to do this, each one froze my computer. I believe this file is just too big for me to try one-shotting in QGIS SQL. So I'll try a different approach: keep the minima, remove them from the big table, and run the minimum extraction code again to get the second-smallest routes, then repeat until I have 5 sets of minima. It's certainly not the most elegant solution but with the data I already have, and the limitations I keep finding trying to do anything but the most basic processing of the file, it seems to be my easiest option.
 
-Now to select the minimal 5. I think the easiest thing (i.e. minimal premature learning of SQL) would be to just run 5 consecutive SQL commands where the first one is the one I already did. The next one is the same but with another clause saying to omit those matches already contained in the first result, the minimal matches.
+To get the first minima I run
+```
+select origin_id, destinatio, min(total_cost) as total_cost
+from input1
+group by origin_id
+```
+
+This gives me one table with 1334 features, the closest pharmacy to each tract centroid. I save it as a table `min1`. Then I run
+```
+select origin_id, destinatio, total_cost
+from input1
+except
+select origin_id, destinatio, total_cost
+from input2
+```
+to remove them from the OD matrix. It worked! I removed 1334 from the original matrix. I save this new matrix and repeat. Once I have all 5 levels of shortest paths I will be able to delete the large matrix files and then join the data how I want it and process it to get the answer I am looking for.
 
 # Module 3.4
 
