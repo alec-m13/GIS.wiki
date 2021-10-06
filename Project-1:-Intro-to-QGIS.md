@@ -347,6 +347,32 @@ I got this to work, but bad news. The OD cost matrix, the giant table I've been 
 
 I have some ideas to fix this but it's going to be pretty involved. I plan to break the task up into smaller components. Maybe I can sectionalize the state roads into smaller sections and work with that. Maybe I can use the Euclidean information to help with this. Either way, I'll come back tomorrow with a new approach.
 
+Ok so here's my new idea. I will split the census centroids into individual layers, all 1334 of them, and save them in a folder. Then I'll do batch processes on them to get the calculations, then union the results at the end. First I'll take the nearest 10 pharmacies to each PWC according to Euclidean distance. This is making the assumption that the nearest 5 by network lie within the circle which contains the nearest 10 by Euclidean. Then I'll buffer each centroid by a radius which includes the nearest 10 pharmacies plus a little extra buffer space, so I will have 1334 disks cut out of Minnesota. From this I'll intersect each with the streets network, giving 1334 small pieces of the statewide street network which are all centered at the centroids. Then I'll do the network analysis on each, find the closest 5 pharmacies by network distance for each, and get the answer that way.
+
+First I want to do a test run on one item to see the process. I start by extracting a single point from the centroids layer, extracting by attribute `geoId=27001770100`. This gives one point, great. Next I find the nearest 10 (Euclidean) pharmacies. This gave a multipoint feature with 6 points. Presumably there are some pharmacies in the file which share an address. I don't want to sort that out because whatever the situation is it is the same as the previous purely Euclidean calculation.
+
+Now to do the buffer. I want to take the maximal distance, add a kilometer to it, and then multiply by 1.5 to make it bigger. This should more than cover the roads needed to reach the nearest 5 pharmacies. I will add an attribute to the centroid (single) point layer which is the value just described, but that information comes from the multipoint distance matrix layer so I have to figure out how to do that. First I can take the field calculator to the nearest 10 layer and calculate
+```
+1.5*(1000+maximum("Distance"))
+```
+and save it as the field `radius`. Now each row in the attribute table for the multipoint nearest 10 layer has the radius saved. Now to join that to the single point, for which I do a one-to-one join by attribute over the geoId of the centroid. Sweet it worked! Now to see if I can use that value as a buffer radius.
+
+I can! This is working great. Now to clip the streets layer to the disk. Next up is to calculate the cost matrix. This is unnecessarily slow because it is trying all pharmacies, so I should clip the pharmacies first then run a purely clipped calculation. Clipping didn't work because it gave a multipoint instead of a point layer, but I can extract by location which does the same thing but gives a point layer so I did that. Now I have a single centroid, a disk around it, the streets restricted to the disk and the pharmacies restricted to the disk. Time to run the cost matrix algorithm. Much, much faster. Excellent.
+
+I now have to find the average over the shortest five distances. There was a problem with duplicate entries but I redid the process so far and there are no duplicates this time. That was weird but oh well it's fine now. I have the OD cost matrix for the centroid and all pharmacies in the buffer. Now to extract the 5 with the shortest distances. I believe I can use SQL for this, running
+```
+select origin_id, destination_id, total_cost
+from input1
+order by total_cost asc
+limit 5
+```
+
+It worked! From here I can use the field calculator to find the average and vector join to join that value to the centroid. Then I will have to figure out how to union the centroids but that should be easy enough. Time to do it on the whole dataset of all centroids instead of just one. Definitely using batch process execution for this.
+
+I start by extracting the single centroids. I do this by extracting by attribute `geoId is not null` and iterating this process over the features in the census tract centroids layer (this iteration is an option in QGIS). I save all these files in a folder named `centroids`.
+
+Now I have 1334 files (actually more since it's a multifile format) each of which contains a single PWC. I want to strip the data which I don't need, leaving only the geoId, total population, and population below poverty level. I should use a batch SQL execution to do this both because it suffices and as practice for batch SQL execution.
+
 # Module 3.4
 
 This module looks to be about statistics. The purpose is to find hotspots of high blood pressure in the greater Los Angeles area, where hotspot is defined in terms of statistical Z- and P-scores. It will be interesting to see what tools QGIS has available for this.
