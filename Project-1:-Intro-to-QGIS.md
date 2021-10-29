@@ -377,10 +377,23 @@ Well I'm glad I did that. There's a glitch in the gui for batch SQL execution an
 
 I can tell this gui isn't designed to run batch commands over a thousand files. It's very slow to set up the gui, and QGIS crashed during the distance matrix batch process. The right way to do this would be learning some command line tools and cut the gui out altogether. I was really hoping to find a gui way to do this calculation but it isn't working so I guess I'll learn the command line stuff on top of this. There has to be a way to get this to work and I will find it. An aside -- these issues aren't mentioned in the CDC tutorial because they use ArcGIS which has more options in the tools needed. My suite of network analysis tools is not very optimizable, at least not from what I can see. I can't specify to only find the closest 5 matches in the OD cost matrix, which is the main culprit for this issue I'm facing in 3.3, but I also can't specify any heuristic optimization techniques in network analysis. The tutorial says to use heuristics (favoring highways over side streets, etc) to make the calculation faster but I don't have that option so all my calculations are full-force. That's another reason the program keeps crashing on these calculations. But I know I can figure it out so I'll try again.
 
-# Module 3.4
+### Extra Steps Revisited
 
-This module looks to be about statistics. The purpose is to find hotspots of high blood pressure in the greater Los Angeles area, where hotspot is defined in terms of statistical Z- and P-scores. It will be interesting to see what tools QGIS has available for this.
+This post is getting very long so I'll reorganize it when I'm done. Unrelated to this project, my computer died and I got a replacement. Now my new computer is more powerful but still not powerful enough to do this calculation in one go, so I'm following the same steps I wanted to before.
 
-## CDC 3.4
+I first tried a QGIS command from the command shell. It was super easy, I just had to navigate to the data folder and run something like
+```
+qgis_process run qgis:intersection -- INPUT=../Part2/2014_npi_pharm_taxon.shp OVERLAY=buffered/pwc_0.shp OUTPUT=nearest10/pwc_0.shp
+```
 
-The first step is to generate population-weighted centroids from census data. This step should be exciting, weighted centroids are a powerful tool and it will be fun to know how to generate them. I start by loading the California census tracts and block groups. It's nice to see my home state again and to know that I am one of the people counted for this census data.
+I did the splitting of the PWCs into separate files with their calculated radii same as before in QGIS, so this section starts with a folder called `buffered` where each file looks like `pwc_n` and is a buffer around the nth PWC where the radius was calculated as before, 2(x+1km) where x is the maximum Euclidean distance to the nearest 10 pharmacies. The first bash command I will do is intersect the pharmacies with these buffers to get the nearest 10 pharmacies per PWC, organized as `nearest10/pwc_n.shp` in the nearest10 folder.
+
+I have (barely) some experience writing bash commands from trying to set up a fancy custom TeX editor (that project was abandoned but this one won't be). After looking around a little I came up with the following .sh file:
+```
+#!/bin/bash
+for filename in buffered/*.shp; do
+	qgis_process run qgis:intersection -- INPUT=../Part2/2014_npi_pharm_taxon.shp OVERLAY="$filename" OUTPUT=nearest10/$(basename "$filename" .shp).shp
+done
+```
+
+The idea here is to loop over all shapefiles in the buffered folder and intersect the pharmacy layer with them, saving the outputs in the nearest10 folder. I did the whole `chmod +X` thing to make this executable then executed it. It's not the fastest loop in the world -- there seems to be a 1 second or so cooldown between each loop iteration -- but that's fine. For all I know the cooldown is not actually a cooldown but is spent loading and unloading the QGIS function. Either way at least I'm not doing this manually. Also I can open the calculated results and they look pretty good so far. One caveat is that the loop is in filename string order, not n order in pwc_n (makes sense), so that's worth keeping in mind while I watch it finish up.
